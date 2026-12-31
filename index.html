@@ -573,7 +573,7 @@ function draw(){
 $('q').addEventListener('input',e=>{q=plain(e.target.value.trim());lim=6;draw()});
 document.addEventListener('click',e=>{const id=e.target.dataset.more;if(!id)return;const g=$('g-'+id),i=g.children.length;open[id]=true;draw();const a=g.children[i];(a.matches('a')?a:a.querySelector('a')).focus({preventScroll:true})});
 $('tahat').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.tc){const x=tget(d.tc),t=x[0]+'\n\n'+x[1].map(y=>'• '+y.replace('§','')).join('\n')+'\n\n'+x[2].map(y=>y[0]+': '+y[1]).join('\n')+'\n\nhttps://nmr966-1038.github.io/#tahara';
+ if(d.tc){const x=tget(d.tc),t=x[0]+'\n\n'+x[1].map(y=>'• '+y.replace('§','')).join('\n')+'\n\n'+x[2].map(y=>y[0]+': '+y[1]).join('\n')+'\n\nhttps://dr-nawaf966.github.io/#tahara';
   try{await navigator.clipboard.writeText(t);b.textContent='تم النسخ'}catch{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();b.textContent=document.execCommand('copy')?'تم النسخ':'تعذر النسخ';a.remove()}return}
  let see='';
  if(d.tb){tb=tb===+d.tb?-1:+d.tb;tp=[];ton='';tall=false}
