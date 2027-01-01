@@ -218,6 +218,7 @@ const PICK=[
 ['تلاوة من سورة آل عمران','الشيخ سعد الغامدي','iFPeu854gEE'],
 ['أكبر سبب للرزق تقوى الله','الشيخ عبدالله الشنقيطي','g97_9IqvWGU'],
 ['فضل العلم','الشيخ سعد بن شايم العنزي','MuoggZFHgwI'],
+['تلاوة من القرآن الكريم','من تيك توك','https://www.tiktok.com/@yaseen_alkhayyat/video/7725793390477970695'],
 ['تلاوة من سورة المؤمنون','الشيخ ياسر الدوسري','eEOglFnpxKE'],
 ['لولا فضل الله لكنت أسوأ من حالك الآن','الشيخ ابن باز رحمه الله','I7QQ-ktJuck'],
 ['هل يجوز التكلم مع المصلي؟','الشيخ ابن باز رحمه الله','tZbQ5rp3_8w'],
@@ -1160,7 +1161,7 @@ function draw(){
  const l=LIB.filter(x=>hit(x[0],x[1],x[2]));
  put('books','library',l,l.map(x=>`<a class="book" href="${x[3]}" ${X}><span class="cover" style="--c:${x[4]}"><h3>${E(x[0])}</h3><small>${E(x[1])}</small></span><p>${E(x[2])}</p><b>فتح وتحميل</b></a>`).join(''));
  const p=PICK.filter(x=>hit(x[0],x[1]));
- put('pick','picks',p,p.map(x=>`<li><a ${yt(x[2])}>${play}<span><b>${E(x[0])}</b>${E(x[1])}</span></a></li>`).join(''));
+ put('pick','picks',p,p.map(x=>`<li><a ${x[2].startsWith('https:')?`href="${x[2]}" ${X}`:yt(x[2])}>${play}<span><b>${E(x[0])}</b>${E(x[1])}</span></a></li>`).join(''));
  if(FAW.length){const f=FAW.filter(x=>hit(x.bab,x.text,x.book,'فوائد '+IMAM[x.w])),mine=FAW.filter(x=>x.w===imam),now=q?f:mine.filter(x=>x.bab===bab);
  const cnt=k=>FAW.filter(x=>x.w===k).length,iq=cnt('iq');for(const k of['it','iq']){const t=$('t-'+k);t.setAttribute('aria-pressed',k===imam||k==='iq'&&imam==='kt');t.querySelector('small').textContent=k==='iq'&&!iq?'كتاب مئة فائدة':cnt(k).toLocaleString('ar-EG')+' فائدة'}
  $('ktb').hidden=!!q||imam==='it';$('ktr').hidden=!iq;$('ktr').textContent=imam==='kt'?'العودة إلى البطاقات':'اقرأ الكتاب هنا';
