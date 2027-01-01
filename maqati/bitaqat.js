@@ -8,7 +8,7 @@ const txt=x=>(x.k>1?'فائدة من كتب '+(x.k===2?'ابن تيمية':'اب
 const getf=x=>files[x.s]??=fetch(x.img).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(f=>new File([f],x.s+'.jpg',{type:'image/jpeg'})).catch(()=>{delete files[x.s]});
 function draw(){const q=N($('bq').value.trim()),w=q.split(/\s+/),l=A.filter(x=>q?w.every(y=>x.z.includes(y)):x.k===k&&(!b||x.b===b));
  document.querySelectorAll('#bk button').forEach((e,i)=>e.setAttribute('aria-pressed',!q&&i===k));
- $('bt').textContent=q?'نتائج البحث':['بطاقات الطهارة','بطاقات الصلاة','فوائد ابن تيمية','فوائد ابن القيم'][k];$('bb').hidden=!!q;$('bb').innerHTML=q?'':['',...B.filter(g=>g[0]===k).map(g=>g[1])].map(n=>`<button data-b="${E(n)}" aria-pressed="${n===b}">${E(n)||'الكل'}</button>`).join('');
+ $('bt').textContent=q?'نتائج البحث':'بطاقات دعوية للواتساب '+['في باب الطهارة','في باب الصلاة','من فوائد ابن تيمية','من فوائد ابن القيم'][k];$('bb').hidden=!!q;$('bb').innerHTML=q?'':['',...B.filter(g=>g[0]===k).map(g=>g[1])].map(n=>`<button data-b="${E(n)}" aria-pressed="${n===b}">${E(n)||'الكل'}</button>`).join('');
  $('bn').textContent=l.length?(q?'عدد النتائج: ':'عدد البطاقات: ')+ar(l.length):'لا توجد بطاقة بهذا اللفظ. جرّب كلمة أخرى.';
  $('bl').innerHTML=l.slice(0,lim).map(x=>`<li><a href="${x.k>1?x.img:'/masail/'+x.s}"${x.k>1?' target="_blank"':''}><img src="${x.img}" width="1080" height="1350" loading="lazy" alt="بطاقة: ${E(x.t)}"></a><button data-s="${x.s}">إرسال</button><a class="dl" href="${x.img}" download="${x.s}.jpg">تحميل</a></li>`).join('');
  $('bm').hidden=l.length<=lim}
