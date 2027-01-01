@@ -13,3 +13,4 @@ blockquote{margin:0 0 14px;padding-inline-start:14px;border-inline-start:2px sol
 .list a{display:block;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}.list a:hover{color:var(--link)}.all{display:inline-block;margin-top:14px;font-weight:700;padding-block:8px}
 footer .w{padding-block:22px;font-size:16px}footer a{text-decoration:underline;text-underline-offset:5px}
 .sm{font-size:14px;color:#c6dedc;margin-top:10px}
+.bt{display:block;width:min(100%,340px);height:auto;border:1px solid var(--line);border-radius:14px}.list small{margin-inline-start:10px;padding:2px 10px;border-radius:999px;background:var(--tint);color:var(--soft);font-size:13px;white-space:nowrap}
