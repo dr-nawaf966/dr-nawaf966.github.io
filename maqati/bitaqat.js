@@ -2,11 +2,11 @@ const B=[[0,"المياه",[["miyah-1","وقعت في الماء نجاسة ول
 // تصفح بطاقات الواتساب وإرسالها. القائمة B يكتبها bitaqat.py قبل هذا السطر.
 (()=>{const $=i=>document.getElementById(i),E=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]),ar=n=>(''+n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]),
 N=s=>s.normalize('NFKD').replace(/[\u064b-\u065f\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي');
-const S='https://nawafalruwaili.com',A=B.flatMap(([k,b,l])=>l.map(([s,t])=>({k,b,s,t,z:N(t+' '+b),img:(k>1?'/fawaid/':'/bitaqat/')+s+'.jpg',url:k>1?S+'/fawaid/'+s+'.jpg':S+'/masail/'+s}))),by=Object.fromEntries(A.map(x=>[x.s,x]));
-let k=0,b='',lim=12;const files={};
+const S='https://nawafalruwaili.com',A=B.flatMap(([k,b,l])=>l.map(([s,t])=>({k,b,s,t,z:N(t+' '+b),img:(k>1?'/fawaid/':'/bitaqat/')+s+'.jpg',url:k>1?S+'/bitaqat/#'+s:S+'/masail/'+s}))),by=Object.fromEntries(A.map(x=>[x.s,x]));
+let k=0,b='',lim=12,pin=null;const files={};
 const txt=x=>(x.k>1?'فائدة من كتب '+(x.k===2?'ابن تيمية':'ابن القيم')+' رحمه الله':x.t)+'\n'+x.url;
 const getf=x=>files[x.s]??=fetch(x.img).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(f=>new File([f],x.s+'.jpg',{type:'image/jpeg'})).catch(()=>{delete files[x.s]});
-function draw(){const q=N($('bq').value.trim()),w=q.split(/\s+/),l=A.filter(x=>q?w.every(y=>x.z.includes(y)):x.k===k&&(!b||x.b===b));
+function draw(){const q=N($('bq').value.trim()),w=q.split(/\s+/),l=A.filter(x=>q?w.every(y=>x.z.includes(y)):x.k===k&&(!b||x.b===b));if(pin&&!q&&!b&&pin.k===k)l.unshift(...l.splice(l.indexOf(pin),1));
  document.querySelectorAll('#bk button').forEach((e,i)=>e.setAttribute('aria-pressed',!q&&i===k));
  $('bt').textContent=q?'نتائج البحث':'بطاقات دعوية للواتساب '+['في باب الطهارة','في باب الصلاة','من فوائد ابن تيمية','من فوائد ابن القيم'][k];$('bb').hidden=!!q;$('bb').innerHTML=q?'':['',...B.filter(g=>g[0]===k).map(g=>g[1])].map(n=>`<button data-b="${E(n)}" aria-pressed="${n===b}">${E(n)||'الكل'}</button>`).join('');
  $('bn').textContent=l.length?(q?'عدد النتائج: ':'عدد البطاقات: ')+ar(l.length):'لا توجد بطاقة بهذا اللفظ. جرّب كلمة أخرى.';
@@ -23,4 +23,6 @@ $('bl').addEventListener('click',async e=>{const t=e.target.closest('[data-s]');
  if(!f||!navigator.canShare({files:[f]}))return wa();
  try{await navigator.share({files:[f],text:txt(x)})}catch(r){if(r.name!=='AbortError')wa()}});
 $('vd').onclick=e=>{e.preventDefault();$('vf').hidden=false;$('vf').innerHTML=$('vt').innerHTML;$('vd').hidden=true};
-draw()})();
+// الرابط المرسل مع الفائدة مثل /bitaqat/#it-25 : يفتح قسم الإمام، والفائدة المرسلة أول البطاقات
+const open=()=>{const x=by[location.hash.slice(1)];if(!x)return;pin=x;k=x.k;b='';lim=12;$('bq').value='';draw();$('bs').scrollIntoView({behavior:'instant'})};
+draw();open();addEventListener('hashchange',open)})();
