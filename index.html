@@ -221,6 +221,7 @@ const SAMA=[
 ['القوادح في العقيدة','https://d1.islamhouse.com/data/ar/ih_sounds/single_2/ar_Ta3leeq_3ala_Qawade7_fe_3aqeda.mp3','https://islamhouse.com/ar/audios/442048/'],
 ['العقيدة الصحيحة وما يضادها','https://d1.islamhouse.com/data/ar/ih_sounds/single_2/ar_Ta3leq_3ala_3aqeda_9a7e7a_Wa_Ma_Uodadoha.mp3','https://islamhouse.com/ar/audios/442047/']];
 const LIB=[
+['أحكام الطهارة والصلاة','كتاب','٧٣٩ مسألة في ٢٣ بابًا من فتاوى الشيخ ابن عثيمين، ويُذكر معه قول الشيخ ابن باز فيما اختلفا فيه، رحمهما الله.','https://archive.org/details/ahkam-altahara-walsalah','#0c5a5c'],
 ['مشكل الأعداد في النصوص الشرعية العقدية','رسالة الدكتوراه','رسالة دكتوراه من الجامعة الإسلامية بالمدينة النبوية.','https://archive.org/details/mushkil-aladad-aqidah-nmr966','#0a3d40'],
 ['الرد على شبهات المخالفين في التوسل والاستغاثة','رسالة','تحرير المسألة، وجواب عشرين شبهة، وبطاقات مراجعة سريعة.','https://archive.org/details/alradd-altawassul-alistighatha','#7b2638'],
 ['الأسئلة الإلزامية في نقض شبهات الصوفية حول التوحيد','رسالة','أسئلة إلزامية تُستعمل في المناظرة في مسائل التوسل.','https://archive.org/details/alasilah-alilzamiyyah-altawhid','#274a86'],
@@ -1145,7 +1146,7 @@ function draw(){
  const m=SAMA.filter(x=>hit(x[0],'قراءة على الشيخ سعيد بن وهف القحطاني ابن باز عرعر'));
  put('sama','qiraa',m,m.map(x=>`<article><h3>${E(x[0])}</h3><p>للشيخ عبد العزيز بن باز رحمه الله</p><div><a class="go" href="${x[1]}" ${X} aria-label="استماع: ${E(x[0])}">استماع</a><a class="src" href="${x[2]}" ${X}>صفحة التسجيل</a></div></article>`).join(''));
  const l=LIB.filter(x=>hit(x[0],x[1],x[2]));
- put('books','library',l,(q?'':`<div class="book soon"><span class="cover" style="--c:#0c5a5c"><h3>أحكام الطهارة والصلاة</h3><small>قريبًا</small></span><p>كتاب واحد يجمع مسائل البابين.</p></div>`)+l.map(x=>`<a class="book" href="${x[3]}" ${X}><span class="cover" style="--c:${x[4]}"><h3>${E(x[0])}</h3><small>${E(x[1])}</small></span><p>${E(x[2])}</p><b>فتح وتحميل</b></a>`).join(''));
+ put('books','library',l,l.map(x=>`<a class="book" href="${x[3]}" ${X}><span class="cover" style="--c:${x[4]}"><h3>${E(x[0])}</h3><small>${E(x[1])}</small></span><p>${E(x[2])}</p><b>فتح وتحميل</b></a>`).join(''));
  const p=PICK.filter(x=>hit(x[0],x[1]));
  put('pick','picks',p,p.map(x=>`<li><a ${yt(x[2])}>${play}<span><b>${E(x[0])}</b>${E(x[1])}</span></a></li>`).join(''));
  if(FAW.length){const f=FAW.filter(x=>hit(x.bab,x.text,x.book,'فوائد ابن القيم')),now=q?f:f.filter(x=>x.bab===bab);
